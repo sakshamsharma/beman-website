@@ -443,7 +443,7 @@ See the [design notes](docs/design.md).</code></pre>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p>Put the repository next to <code>website/</code> locally.</p>
+<p>Check out the repository next to <code>website/</code>.</p>
 </li>
 <li>
 <p>Add its repository name and prose pages to <code>beman_libraries_to_import.yaml</code>, keyed by your repository name.</p>
@@ -459,6 +459,25 @@ See the [design notes](docs/design.md).</code></pre>
 </li>
 </ol>
 </div>
+<div class="paragraph">
+<p>For local <code>make start</code> and <code>make build</code> runs, check out every repository listed in <code>beman_libraries_to_import.yaml</code> next to <code>website/</code>. The tree shows where the new library (<code>example</code>) and the other configured checkouts belong.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">beman/
+|-- website/
+|-- example/
+|-- execution/
+|-- optional/
+`-- ... (remaining configured libraries)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Install Python 3.10 or later and Node.js 20 or later with npm. Make sure <code>npx</code> and <code>pandoc</code> are on <code>PATH</code>. API reference builds also require <code>mrdocs</code>. On Linux x86-64, <code>scripts/install-ci-docs-tools.sh</code> installs the pinned versions of Pandoc and MrDocs and prints the directory to add to <code>PATH</code>.</p>
+</div>
+<div class="paragraph">
+<p>Run the build commands from <code>website/</code>.</p>
+</div>
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-shell hljs" data-lang="shell">make install     # Python and npm dependencies
@@ -467,7 +486,15 @@ make build       # write the static site to build/</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Pandoc and MrDocs must already be on <code>PATH</code> for local builds. Changes to Markdown or C&#43;&#43; comments require rebuilding the site.</p>
+<p>After <code>make install</code>, you can use the staged build script to clone missing library checkouts automatically.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-shell hljs" data-lang="shell">python3 scripts/run-staged-website.py start --clone-missing</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Add <code>--skip-api-reference</code> to the script command to preview prose without MrDocs. Rebuild the site after changing Markdown or C&#43;&#43; comments.</p>
 </div>
 </div>
 <div class="sect2">
@@ -484,20 +511,13 @@ make build       # write the static site to build/</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>The key is your repository name, example names are <code>optional</code> and <code>execution</code>. A plain entry keeps its path below <code>docs/</code>. The <code>source: target</code> form renames the page in the generated site. Keep the library checkout next to the website checkout while developing:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">beman/
-|-- website/
-`-- example/</code></pre>
-</div>
+<p>Use the repository name under <code>github.com/bemanproject</code> as the key, such as <code>optional</code> or <code>execution</code>. A plain entry keeps its path below <code>docs/</code>. The <code>source: target</code> form renames the page in the generated site.</p>
 </div>
 </div>
 <div class="sect2">
 <h3 id="_document_the_public_api"><a class="anchor" href="#_document_the_public_api"></a>Document the public API</h3>
 <div class="paragraph">
-<p>MrDocs reads documentation comments from public C&#43;&#43; declarations. Use <code>/** &#8230;&#8203; */</code> for a block or <code>///</code> for a short comment. The first sentence is the summary; put longer explanation after a blank line.</p>
+<p>MrDocs reads documentation comments from public C&#43;&#43; declarations. Use <code>/** &#8230;&#8203; */</code> for a block or <code>///</code> for a short comment. Use the first sentence as the summary and put longer explanations after a blank line.</p>
 </div>
 <div class="listingblock">
 <div class="content">
